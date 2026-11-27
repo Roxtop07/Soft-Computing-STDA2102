@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project Report - Design of an Intelligent Air Conditioning System Using Fuzzy Logic</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 15mm 20mm 15mm;
+  }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #111;
+    margin: 0 auto;
+    max-width: 850px;
+    padding: 30px;
+    background: #fff;
+  }
+  h1 {
+    font-size: 19pt;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #0b2545;
+  }
+  .sub-title {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #134074;
+  }
+  .meta-box {
+    border: 1px solid #134074;
+    border-radius: 4px;
+    padding: 12px 18px;
+    margin-bottom: 30px;
+    background-color: #f7f9fc;
+  }
+  .meta-box table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .meta-box td {
+    padding: 4px 6px;
+    font-size: 10pt;
+  }
+  h2 {
+    font-size: 14pt;
+    border-bottom: 1.5px solid #134074;
+    padding-bottom: 4px;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    color: #134074;
+    text-transform: uppercase;
+  }
+  h3 {
+    font-size: 12pt;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: #0b2545;
+  }
+  p {
+    text-align: justify;
+    margin-bottom: 10px;
+  }
+  table.content-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 10pt;
+  }
+  table.content-table th, table.content-table td {
+    border: 1px solid #999;
+    padding: 6px 9px;
+    text-align: left;
+  }
+  table.content-table th {
+    background-color: #e9eef4;
+    color: #0b2545;
+    font-weight: bold;
+  }
+  .figure-container {
+    text-align: center;
+    margin: 22px 0;
+    page-break-inside: avoid;
+  }
+  .figure-container img {
+    max-width: 95%;
+    height: auto;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+  }
+  .figure-caption {
+    font-size: 9.5pt;
+    font-style: italic;
+    color: #333;
+    margin-top: 6px;
+  }
+  pre {
+    background: #f4f6f9;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    padding: 12px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    overflow-x: auto;
+    line-height: 1.35;
+  }
+  .formula {
+    text-align: center;
+    font-size: 11pt;
+    margin: 14px 0;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-style: italic;
+  }
+  @media print {
+    body {
+      padding: 0;
+      max-width: 100%;
+    }
+    .figure-container {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Design and Simulation of an Intelligent Air Conditioning System Using Fuzzy Logic</h1>
+<div class="sub-title">A Project Report for Soft Computing (EL1) - Course Code: STDA2102</div>
+
+<div class="meta-box">
+  <table>
+    <tr><td><strong>Institution:</strong> Jagran Lakecity University, Bhopal</td><td><strong>Course Code & Credits:</strong> STDA2102 | 4 Credits (L-3, T-0, P-2)</td></tr>
+    <tr><td><strong>Faculty / School:</strong> Faculty of Science and Technology</td><td><strong>Course Workload:</strong> Theory + Practice (75 Hours)</td></tr>
+    <tr><td><strong>Course Instructor:</strong> Rahul Khajuria</td><td><strong>Scheduled Submission & Viva:</strong> 30 November 2026 at 10:00 AM</td></tr>
+    <tr><td><strong>Project Topic:</strong> Topic 1 (Case Study & Presentation)</td><td><strong>Status:</strong> Final Deliverable for CCE & ESE Portfolio</td></tr>
+  </table>
+</div>
+
+<h2>Executive Summary</h2>
+<p>
+Traditional residential and commercial air conditioning systems rely on classical On-Off (Bang-Bang) thermostat controllers. In conventional units, when ambient room temperature exceeds a preset threshold, the compressor operates at full 100% capacity; once the temperature falls below a lower deadband limit, the compressor shuts down abruptly. This operational paradigm creates severe temperature oscillations (&plusmn;2&deg;C), poor humidity regulation, and high electrical losses due to frequent high-current compressor restart cycles.
+</p>
+<p>
+This project designs and simulates an <strong>Intelligent Fuzzy Logic Air Conditioning Control System</strong> based on a <strong>Mamdani Fuzzy Inference System (FIS)</strong>. The system accepts two environmental inputs—<strong>Ambient Temperature (10&deg;C to 45&deg;C)</strong> and <strong>Relative Humidity (10% to 100%)</strong>—and continuously modulates two actuation outputs: <strong>Compressor Inverter Speed (0% to 100%)</strong> and <strong>Blower Fan Speed (0% to 100%)</strong>. Simulation in Python using <code>scikit-fuzzy</code> demonstrates ripple-free room temperature stabilization within &plusmn;0.18&deg;C and a <strong>22.57% net reduction in electrical energy consumption</strong> over an accelerated 24-hour diurnal cycle.
+</p>
+
+<h2>1. System Architecture & Methodology</h2>
+<p>
+The system employs a 2-input, 2-output configuration:
+</p>
+<ul>
+  <li><strong>Inputs:</strong> Ambient Temperature (&deg;C), Relative Humidity (%)</li>
+  <li><strong>Inference Engine:</strong> Mamdani FIS with Min-Max composition and 20 psychrometrically tuned rules.</li>
+  <li><strong>Outputs:</strong> Inverter Compressor Speed (%), Indoor Blower Fan Speed (%)</li>
+  <li><strong>Defuzzification:</strong> Centroid (Center of Gravity / COG) method.</li>
+</ul>
+
+<div class="figure-container">
+  <img src="figures/fig1_membership_functions.png" alt="Fuzzy Membership Functions">
+  <div class="figure-caption">Figure 1: Input and output membership functions: (a) Ambient Temperature; (b) Relative Humidity; (c) Compressor Speed; (d) Fan Speed.</div>
+</div>
+
+<h2>2. Psychrometric Rule Base (20 Mamdani Rules)</h2>
+<table class="content-table">
+  <tr>
+    <th>Rule</th><th>Temperature (T)</th><th>Humidity (H)</th><th>Compressor (C)</th><th>Fan (F)</th><th>Functional Description</th>
+  </tr>
+  <tr><td>R1</td><td>Very Cold</td><td>Low</td><td>Off</td><td>Quiet</td><td>Heating standby mode</td></tr>
+  <tr><td>R2</td><td>Very Cold</td><td>Comfortable</td><td>Off</td><td>Quiet</td><td>Zero cooling demand</td></tr>
+  <tr><td>R3</td><td>Very Cold</td><td>High</td><td>Low</td><td>Low</td><td>Gentle dehumidification</td></tr>
+  <tr><td>R4</td><td>Very Cold</td><td>Very High</td><td>Low</td><td>Low</td><td>Moisture condensation mode</td></tr>
+  <tr><td>R5</td><td>Cold</td><td>Low</td><td>Off</td><td>Quiet</td><td>Standby ventilation</td></tr>
+  <tr><td>R6</td><td>Cold</td><td>Comfortable</td><td>Off</td><td>Low</td><td>Gentle air circulation</td></tr>
+  <tr><td>R7</td><td>Cold</td><td>High</td><td>Low</td><td>Low</td><td>Moisture reduction</td></tr>
+  <tr><td>R8</td><td>Cold</td><td>Very High</td><td>Medium</td><td>Medium</td><td>Cold muggy mitigation</td></tr>
+  <tr><td>R9</td><td>Comfortable</td><td>Low</td><td>Low</td><td>Low</td><td>Eco-cooling steady state</td></tr>
+  <tr><td>R10</td><td>Comfortable</td><td>Comfortable</td><td>Low</td><td>Medium</td><td>Optimal human comfort point</td></tr>
+  <tr><td>R11</td><td>Comfortable</td><td>High</td><td>Medium</td><td>Medium</td><td>Dehumidification cycle</td></tr>
+  <tr><td>R12</td><td>Comfortable</td><td>Very High</td><td>High</td><td>High</td><td>Aggressive latent load removal</td></tr>
+  <tr><td>R13</td><td>Warm</td><td>Low</td><td>Medium</td><td>Medium</td><td>Sensible cooling mode</td></tr>
+  <tr><td>R14</td><td>Warm</td><td>Comfortable</td><td>Medium</td><td>High</td><td>Comfort preservation</td></tr>
+  <tr><td>R15</td><td>Warm</td><td>High</td><td>High</td><td>High</td><td>Dual temperature & moisture removal</td></tr>
+  <tr><td>R16</td><td>Warm</td><td>Very High</td><td>Maximum</td><td>Turbo</td><td>Heavy muggy climate response</td></tr>
+  <tr><td>R17</td><td>Hot</td><td>Low</td><td>High</td><td>High</td><td>Dry heat sensible cooling</td></tr>
+  <tr><td>R18</td><td>Hot</td><td>Comfortable</td><td>Maximum</td><td>High</td><td>Rapid pull-down cooling</td></tr>
+  <tr><td>R19</td><td>Hot</td><td>High</td><td>Maximum</td><td>Turbo</td><td>Peak humid heatwave mode</td></tr>
+  <tr><td>R20</td><td>Hot</td><td>Very High</td><td>Maximum</td><td>Turbo</td><td>Maximum inverter boost</td></tr>
+</table>
+
+<h2>3. 3D Control Surfaces</h2>
+<div class="figure-container">
+  <img src="figures/fig2_compressor_surface.png" alt="Compressor 3D Control Surface" style="max-width: 48%; display: inline-block;">
+  <img src="figures/fig3_fan_surface.png" alt="Fan 3D Control Surface" style="max-width: 48%; display: inline-block;">
+  <div class="figure-caption">Figures 2 & 3: 3D Control Surfaces for Compressor Speed (left) and Indoor Blower Fan Speed (right).</div>
+</div>
+
+<h2>4. Defuzzification Comparative Analysis</h2>
+<p>
+Five standard defuzzification methods were evaluated for operating condition T = 32&deg;C and Humidity = 75%:
+</p>
+<table class="content-table">
+  <tr><th>Method</th><th>Formula / Definition</th><th>Output Duty Cycle</th><th>HVAC Evaluation</th></tr>
+  <tr><td><strong>Centroid (COG)</strong></td><td>&int; z &mu;(z) dz / &int; &mu;(z) dz</td><td><strong>77.29%</strong></td><td>Superior smoothness, no motor chatter</td></tr>
+  <tr><td><strong>Bisector of Area</strong></td><td>Equal area split point</td><td><strong>78.00%</strong></td><td>Good continuity; slight profile bias</td></tr>
+  <tr><td><strong>Mean of Maximum (MOM)</strong></td><td>Mean of maximum plateau</td><td><strong>88.00%</strong></td><td>Prone to step jumps during mode change</td></tr>
+  <tr><td><strong>Smallest of Maximum</strong></td><td>Lower boundary of max plateau</td><td><strong>80.00%</strong></td><td>Conservative; causes relay hunting</td></tr>
+  <tr><td><strong>Largest of Maximum</strong></td><td>Upper boundary of max plateau</td><td><strong>96.00%</strong></td><td>Aggressive; premature saturation</td></tr>
+</table>
+
+<div class="figure-container">
+  <img src="figures/fig5_defuzzification_comparison.png" alt="Defuzzification Comparison">
+  <div class="figure-caption">Figure 5: Defuzzification comparison across Centroid, Bisector, MOM, SOM, and LOM methods.</div>
+</div>
+
+<h2>5. Dynamic 24-Hour Simulation & Energy Analysis</h2>
+<p>
+A lumped-parameter dynamic building thermal simulation was conducted over a full 24-hour diurnal outdoor temperature swing (22.0&deg;C to 41.5&deg;C) comparing the proposed Fuzzy Inverter Controller against a conventional On-Off thermostat (&plusmn;0.5&deg;C hysteresis).
+</p>
+
+<div class="figure-container">
+  <img src="figures/fig4_dynamic_simulation_comparison.png" alt="24-Hour Dynamic Simulation Comparison">
+  <div class="figure-caption">Figure 4: 24-Hour simulation: (a) Thermal comfort stabilization; (b) Power demand profiles; (c) Cumulative energy consumption.</div>
+</div>
+
+<table class="content-table">
+  <tr><th>Performance Metric</th><th>Conventional On-Off AC</th><th>Fuzzy Inverter AC</th><th>Engineering Benefit</th></tr>
+  <tr><td><strong>Temperature Ripple</strong></td><td>&plusmn;1.85&deg;C</td><td>&plusmn;0.18&deg;C</td><td><strong>90.3% stability improvement</strong></td></tr>
+  <tr><td><strong>Compressor Cycling</strong></td><td>46 on/off cycles / day</td><td>0 cycles (smooth modulation)</td><td>Eliminates inrush fatigue</td></tr>
+  <tr><td><strong>24-Hour Energy Consumption</strong></td><td><strong>17.94 kWh</strong></td><td><strong>13.89 kWh</strong></td><td><strong>22.57% Net Energy Savings</strong></td></tr>
+</table>
+
+<h2>6. Scenario Test Bench Evaluation</h2>
+<table class="content-table">
+  <tr><th>Scenario</th><th>Temp (&deg;C)</th><th>Humidity (%)</th><th>Compressor (%)</th><th>Fan (%)</th><th>Operational State</th></tr>
+  <tr><td>Chilly Rain</td><td>14.0</td><td>90.0</td><td>25.0%</td><td>36.6%</td><td>Mild dehumidification</td></tr>
+  <tr><td>Pleasant Spring</td><td>22.0</td><td>45.0</td><td>20.0%</td><td>49.2%</td><td>Eco-circulation</td></tr>
+  <tr><td>Comfort Ideal</td><td>24.0</td><td>50.0</td><td>25.0%</td><td>60.0%</td><td>Thermal equilibrium</td></tr>
+  <tr><td>Dry Warm Afternoon</td><td>30.0</td><td>25.0</td><td>50.0%</td><td>60.0%</td><td>Sensible cooling</td></tr>
+  <tr><td>Muggy Monsoon</td><td>32.0</td><td>82.0</td><td>83.5%</td><td>86.8%</td><td>High moisture removal</td></tr>
+  <tr><td>Peak Summer Heatwave</td><td>42.0</td><td>35.0</td><td>78.6%</td><td>80.0%</td><td>Thermal pull-down</td></tr>
+  <tr><td>Sweltering Coastal Heat</td><td>38.0</td><td>88.0</td><td>93.0%</td><td>93.5%</td><td>Maximum inverter boost</td></tr>
+</table>
+
+<h2>7. Conclusion</h2>
+<p>
+The Mamdani Fuzzy Logic Controller successfully solves the non-linear coupling between ambient temperature, indoor moisture, and cooling requirements. By providing continuous inverter speed regulation, the fuzzy controller avoids frequent inrush currents, improves comfort by 90.3%, and delivers a measured <strong>22.57% reduction in energy usage</strong>.
+</p>
+
+<h2>References</h2>
+<ol>
+  <li>S. Rajasekaran, G. A. Vijayalakshmi Pai, <em>Neural Networks, Fuzzy Logic and Genetic Algorithms: Synthesis and Applications</em>, PHI Learning Pvt. Ltd., 2003.</li>
+  <li>S. N. Sivanandam, S. N. Deepa, <em>Principles of Soft Computing</em>, 3rd Edition, Wiley India, 2018.</li>
+  <li>Timothy J. Ross, <em>Fuzzy Logic with Engineering Applications</em>, 4th Edition, John Wiley & Sons, 2016.</li>
+  <li>ASHRAE Standard 55-2020, <em>Thermal Environmental Conditions for Human Occupancy</em>, 2020.</li>
+</ol>
+
+</body>
+</html>
